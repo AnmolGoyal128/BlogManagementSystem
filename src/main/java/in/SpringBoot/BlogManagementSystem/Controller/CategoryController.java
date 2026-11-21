@@ -21,7 +21,8 @@ public class CategoryController {
     @GetMapping
     public ResponseEntity<List<CategoryResponse>> ListCategory(){
         // TODO
-        List<CategoryResponse> categories = categoryService.listCategories();
+        List<CategoryResponse> categories =
+                categoryService.listCategories();
 
         return ResponseEntity.ok(categories);
 

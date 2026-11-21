@@ -15,13 +15,17 @@ public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
 
+    /**
+     * Lists all categories with their post counts.
+     */
     @Override
     public List<CategoryResponse> listCategories() {
         return categoryRepository.findAllWithPostCount();
     }
 
     @Override
-    public CategoryCreateRequest createCategory(CategoryCreateRequest categoryCreateRequest) {
+    public CategoryCreateRequest createCategory(
+            CategoryCreateRequest categoryCreateRequest) {
         String categoryName = categoryCreateRequest.getName();
 //        if (categoryRepository.existsByNameIgnoreCase(categoryName)) {
 //            throw new IllegalArgumentException("Category with name '" + categoryName + "' already exists.");
