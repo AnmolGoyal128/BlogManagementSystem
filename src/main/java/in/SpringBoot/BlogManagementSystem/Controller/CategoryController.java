@@ -5,6 +5,7 @@ import in.SpringBoot.BlogManagementSystem.DTO.category.CategoryResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.Category;
 import in.SpringBoot.BlogManagementSystem.Repository.CategoryRepository;
 import in.SpringBoot.BlogManagementSystem.Service.CategoryService;
+import in.SpringBoot.BlogManagementSystem.mappers.CategoryMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,12 +18,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CategoryController {
     private final CategoryService categoryService;
+    private final CategoryMapper categoryMapper;
 
     @GetMapping
     public ResponseEntity<List<CategoryResponse>> ListCategory(){
         // TODO
         List<CategoryResponse> categories =
-                categoryService.listCategories();
+                categoryService.listCategories()
+                        .stream()
+                        .map(category -> categoryMapper.categoryToCategoryResponse(category))
+                        .toList();
 
         return ResponseEntity.ok(categories);
 

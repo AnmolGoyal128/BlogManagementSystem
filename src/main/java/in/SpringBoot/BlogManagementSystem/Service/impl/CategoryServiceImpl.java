@@ -19,7 +19,7 @@ public class CategoryServiceImpl implements CategoryService {
      * Lists all categories with their post counts.
      */
     @Override
-    public List<CategoryResponse> listCategories() {
+    public List<Category> listCategories() {
         return categoryRepository.findAllWithPostCount();
     }
 

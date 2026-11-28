@@ -11,7 +11,7 @@ public interface CategoryService {
      * Lists all categories with their post counts.
      */
 
-    List<CategoryResponse> listCategories();
+    List<Category> listCategories();
 
     CategoryCreateRequest createCategory(
             CategoryCreateRequest categoryCreateRequest);
