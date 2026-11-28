@@ -25,9 +25,19 @@ public class ExceptionController {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ApiExceptionHandler> handleIllegalException(IllegalArgumentException ex){
 
-       ApiExceptionHandler error =  ApiExceptionHandler.builder().status(HttpStatus.BAD_REQUEST.value())
+       ApiExceptionHandler error =  ApiExceptionHandler.builder()
+               .status(HttpStatus.BAD_REQUEST.value())
+               .message(ex.getMessage())
+               .build();
+       return  new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ApiExceptionHandler> handleIllegalException(IllegalStateException ex){
+
+        ApiExceptionHandler error =  ApiExceptionHandler.builder()
+                .status(HttpStatus.CONFLICT.value())
                 .message(ex.getMessage())
                 .build();
-       return  new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+        return  new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
 }

@@ -5,6 +5,7 @@ import in.SpringBoot.BlogManagementSystem.DTO.category.CategoryResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.Category;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface CategoryService {
     /**
@@ -15,4 +16,5 @@ public interface CategoryService {
 
     Category createCategory(
             Category category);
+    void deleteCategory(UUID id);
 }
