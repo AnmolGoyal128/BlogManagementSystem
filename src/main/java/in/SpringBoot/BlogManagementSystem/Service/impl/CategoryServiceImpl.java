@@ -5,6 +5,7 @@ import in.SpringBoot.BlogManagementSystem.DTO.category.CategoryResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.Category;
 import in.SpringBoot.BlogManagementSystem.Repository.CategoryRepository;
 import in.SpringBoot.BlogManagementSystem.Service.CategoryService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,13 +25,18 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryCreateRequest createCategory(
-            CategoryCreateRequest categoryCreateRequest) {
-        String categoryName = categoryCreateRequest.getName();
+    @Transactional
+    public Category createCategory(
+            Category category) {
+//        String categoryName = categoryCreateRequest.getName();
 //        if (categoryRepository.existsByNameIgnoreCase(categoryName)) {
 //            throw new IllegalArgumentException("Category with name '" + categoryName + "' already exists.");
 //        }
 //        return categoryRepository.save(CategoryCreateRequest);
-        return categoryCreateRequest;
+
+        if(categoryRepository.existsByNameIgnoreCase(category.getName())){
+            throw new IllegalArgumentException("Category with name " + category.getName() + " already exists");
+        }
+        return categoryRepository.save(category);
     }
 }

@@ -8,6 +8,7 @@ import in.SpringBoot.BlogManagementSystem.Service.CategoryService;
 import in.SpringBoot.BlogManagementSystem.mappers.CategoryMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,10 +34,18 @@ public class CategoryController {
 
     }
     @PostMapping
-    public ResponseEntity<CategoryCreateRequest> createCategory(@Valid @RequestBody
-                                                                CategoryCreateRequest categoryCreateRequest){
+    public ResponseEntity<CategoryResponse> createCategory(
+            @Valid @RequestBody CategoryCreateRequest categoryCreateRequest){
         // TODO
-        return ResponseEntity.ok(categoryCreateRequest);
+        Category categoryToCreate = categoryMapper.toEntity(categoryCreateRequest);
+
+        Category savedCategory = categoryService.createCategory(categoryToCreate);
+
+        return new ResponseEntity<>(
+                categoryMapper.categoryToCategoryResponse(savedCategory),
+                HttpStatus.CREATED
+        );
+
     }
 
 }

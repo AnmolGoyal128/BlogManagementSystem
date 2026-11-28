@@ -13,6 +13,6 @@ public interface CategoryService {
 
     List<Category> listCategories();
 
-    CategoryCreateRequest createCategory(
-            CategoryCreateRequest categoryCreateRequest);
+    Category createCategory(
+            Category category);
 }

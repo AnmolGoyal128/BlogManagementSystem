@@ -1,5 +1,6 @@
 package in.SpringBoot.BlogManagementSystem.mappers;
 
+import in.SpringBoot.BlogManagementSystem.DTO.category.CategoryCreateRequest;
 import in.SpringBoot.BlogManagementSystem.DTO.category.CategoryResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.Category;
 import in.SpringBoot.BlogManagementSystem.Entity.Post;
@@ -16,6 +17,8 @@ public interface CategoryMapper {
 
     @Mapping(target = "postCount", source = "posts", qualifiedByName = "calculatePostCount")
     CategoryResponse categoryToCategoryResponse(Category category);
+
+    Category toEntity(CategoryCreateRequest categoryCreateRequest);
 
     @Named("calculatePostCount")
     default long calculatePostCount(List<Post> posts) {
