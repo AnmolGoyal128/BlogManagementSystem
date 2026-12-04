@@ -1,5 +1,6 @@
 package in.SpringBoot.BlogManagementSystem.DTO.post;
 
+import in.SpringBoot.BlogManagementSystem.DTO.user.UserResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.PostStatus;
 import in.SpringBoot.BlogManagementSystem.DTO.category.CategoryResponse;
 import in.SpringBoot.BlogManagementSystem.DTO.tag.TagResponse;
@@ -23,7 +24,9 @@ public class PostResponse {
     private UUID id;
     private String title;
     private String content;
-    private PostStatus status;
+    // TODO: Author
+    private UserResponse userResponse;
+    private PostStatus postStatus;
     private Integer readingTime;
     private LocalDateTime updatedAt;
     private LocalDateTime publishedAt;
