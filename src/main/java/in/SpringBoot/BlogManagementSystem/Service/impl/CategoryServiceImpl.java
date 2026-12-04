@@ -47,7 +47,7 @@ public class CategoryServiceImpl implements CategoryService {
     public void deleteCategory(UUID id) {
         Optional<Category> category = categoryRepository.findById(id);
         if(category.isPresent()){
-            if(category.get().getPosts().isEmpty()){
+            if(!category.get().getPosts().isEmpty()){
                 throw new IllegalStateException("Category has post associated with it");
             }
             categoryRepository.deleteById(id);

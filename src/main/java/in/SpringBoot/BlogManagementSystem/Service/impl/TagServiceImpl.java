@@ -40,8 +40,8 @@ public class TagServiceImpl implements TagService {
 
         List<Tag> savesTags = new ArrayList<>();
 
-        if (newTags.isEmpty()) {
-            savesTags = tagRepository.saveAll(newTags);
+        if (!newTags.isEmpty()) {
+            savesTags.addAll(tagRepository.saveAll(newTags));
         }
         savesTags.addAll(existingTags);
 
