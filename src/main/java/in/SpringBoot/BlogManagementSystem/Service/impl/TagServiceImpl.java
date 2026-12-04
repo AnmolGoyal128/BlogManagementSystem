@@ -7,10 +7,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -49,5 +46,17 @@ public class TagServiceImpl implements TagService {
         savesTags.addAll(existingTags);
 
         return savesTags;
+    }
+
+    @Override
+    public void deleteTag(UUID id) {
+        tagRepository.findById(id).ifPresent(tag -> {
+            if (!tag.getPost().isEmpty()){
+                throw new IllegalStateException("Cannot delete tag with posts");
+
+            }
+            tagRepository.deleteById(id);
+
+        });
     }
 }
