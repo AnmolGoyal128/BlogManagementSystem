@@ -1,5 +1,7 @@
 package in.SpringBoot.BlogManagementSystem.mappers;
 
+import in.SpringBoot.BlogManagementSystem.DTO.CreatePostRequest2;
+import in.SpringBoot.BlogManagementSystem.DTO.post.PostCreateRequest;
 import in.SpringBoot.BlogManagementSystem.DTO.post.PostResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.Post;
 import org.mapstruct.Mapper;
@@ -13,5 +15,11 @@ public interface PostMapper {
     @Mapping(target = "category", source = "category")
     @Mapping(target = "tags", source = "tags")
     PostResponse toDto(Post post);
+
+    @Mapping(target = "author", source = "author")
+    @Mapping(target = "category", source = "category")
+    @Mapping(target = "tags", source = "tags")
+    CreatePostRequest2 toCreatePostRequest2(PostCreateRequest postCreateRequest);
+
 
 }

@@ -1,5 +1,6 @@
 package in.SpringBoot.BlogManagementSystem.Service;
 
+import in.SpringBoot.BlogManagementSystem.DTO.CreatePostRequest2;
 import in.SpringBoot.BlogManagementSystem.Entity.Post;
 import in.SpringBoot.BlogManagementSystem.Entity.User;
 
@@ -10,4 +11,6 @@ public interface PostService {
     List<Post> getAllPosts(UUID categoryId,UUID tagId);
 
     List<Post> getDraftPosts(User user);
+
+    Post createPost(User user, CreatePostRequest2 createPostRequest2);
 }

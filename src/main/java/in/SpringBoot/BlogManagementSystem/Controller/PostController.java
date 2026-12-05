@@ -1,5 +1,7 @@
 package in.SpringBoot.BlogManagementSystem.Controller;
 
+import in.SpringBoot.BlogManagementSystem.DTO.CreatePostRequest2;
+import in.SpringBoot.BlogManagementSystem.DTO.post.PostCreateRequest;
 import in.SpringBoot.BlogManagementSystem.DTO.post.PostResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.Post;
 import in.SpringBoot.BlogManagementSystem.Entity.User;
@@ -9,10 +11,7 @@ import in.SpringBoot.BlogManagementSystem.mappers.PostMapper;
 import lombok.RequiredArgsConstructor;
 import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -53,5 +52,16 @@ public class PostController {
 
         return   ResponseEntity.ok(postResponses);
 
+    }
+    @PostMapping
+    public ResponseEntity<PostResponse> createPost(
+            @RequestParam UUID userId,
+            @RequestBody PostCreateRequest postCreateRequest){
+
+        User loggedInUser = userService.getUserById(userId);
+        CreatePostRequest2 createPostRequest2  = postMapper.toCreatePostRequest2(postCreateRequest);
+
+
+        return ResponseEntity.ok(postResponse);
     }
 }

@@ -10,6 +10,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -19,11 +20,12 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 public class PostCreateRequest {
-    @NotBlank
+    @NotBlank(message = "Title is required")
     @Size(max = 200)
     private String title;
 
-    @NotBlank
+    @NotBlank(message = "Content is required")
+    @Size(max = 100000, message = "Content is too long")
     private String content;
 
     @NotNull
@@ -34,5 +36,6 @@ public class PostCreateRequest {
 
     @NotNull
     @Size(max = 50)
-    private Set<@NotNull UUID> tagIds;
+    @Builder.Default
+    private Set<@NotNull UUID> tagIds = new HashSet<>();
 }
