@@ -1,5 +1,6 @@
 package in.SpringBoot.BlogManagementSystem.Exception;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,5 +40,14 @@ public class ExceptionController {
                 .message(ex.getMessage())
                 .build();
         return  new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ApiExceptionHandler> handleEntityNotFoundException(EntityNotFoundException ex){
+
+        ApiExceptionHandler error =  ApiExceptionHandler.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .message(ex.getMessage())
+                .build();
+        return  new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
 }
