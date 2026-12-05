@@ -2,7 +2,9 @@ package in.SpringBoot.BlogManagementSystem.Controller;
 
 import in.SpringBoot.BlogManagementSystem.DTO.post.PostResponse;
 import in.SpringBoot.BlogManagementSystem.Entity.Post;
+import in.SpringBoot.BlogManagementSystem.Entity.User;
 import in.SpringBoot.BlogManagementSystem.Service.PostService;
+import in.SpringBoot.BlogManagementSystem.Service.UserService;
 import in.SpringBoot.BlogManagementSystem.mappers.PostMapper;
 import lombok.RequiredArgsConstructor;
 import org.apache.coyote.Response;
@@ -22,6 +24,7 @@ public class PostController {
 
     private final PostService postService;
     private final PostMapper postMapper;
+    private final UserService userService;
 
     @GetMapping
     public ResponseEntity<List<PostResponse>> getAllPosts(
@@ -36,6 +39,19 @@ public class PostController {
 
         return  ResponseEntity.ok(postDto);
 
+
+    }
+    @GetMapping(path = "/drafts")
+    public ResponseEntity<List<PostResponse>> getAllDrafts(@RequestParam UUID userId){
+        User LoggedInUser = userService.getUserById(userId);
+        List<Post> draftPosts = postService.getDraftPosts(LoggedInUser);
+
+        List<PostResponse> postResponses =
+                draftPosts.stream()
+                .map(post -> postMapper.toDto(post))
+                .toList();
+
+        return   ResponseEntity.ok(postResponses);
 
     }
 }

@@ -1,9 +1,6 @@
 package in.SpringBoot.BlogManagementSystem.Service.impl;
 
-import in.SpringBoot.BlogManagementSystem.Entity.Category;
-import in.SpringBoot.BlogManagementSystem.Entity.Post;
-import in.SpringBoot.BlogManagementSystem.Entity.PostStatus;
-import in.SpringBoot.BlogManagementSystem.Entity.Tag;
+import in.SpringBoot.BlogManagementSystem.Entity.*;
 import in.SpringBoot.BlogManagementSystem.Repository.PostRepository;
 import in.SpringBoot.BlogManagementSystem.Service.CategoryService;
 import in.SpringBoot.BlogManagementSystem.Service.PostService;
@@ -54,5 +51,11 @@ public class PostServiceImpl implements PostService {
         return postRepository.findAllByStatus(
                 PostStatus.Published
         );
+    }
+
+    @Override
+    public List<Post> getDraftPosts(User user) {
+        return postRepository.findAllByAuthorAndStatus(user, PostStatus.Draft);
+
     }
 }

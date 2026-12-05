@@ -1,9 +1,6 @@
 package in.SpringBoot.BlogManagementSystem.Repository;
 
-import in.SpringBoot.BlogManagementSystem.Entity.Category;
-import in.SpringBoot.BlogManagementSystem.Entity.Post;
-import in.SpringBoot.BlogManagementSystem.Entity.PostStatus;
-import in.SpringBoot.BlogManagementSystem.Entity.Tag;
+import in.SpringBoot.BlogManagementSystem.Entity.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -20,4 +17,6 @@ public interface PostRepository extends JpaRepository<Post, UUID> {
     List<Post> findAllByStatusAndTagsContaining(PostStatus status, Tag tag);
 
     List<Post> findAllByStatus(PostStatus status);
+
+    List<Post> findAllByAuthorAndStatus(User author, PostStatus status);
 }
