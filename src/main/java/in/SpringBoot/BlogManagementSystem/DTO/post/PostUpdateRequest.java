@@ -10,6 +10,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -19,6 +20,10 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 public class PostUpdateRequest {
+
+    @NotNull
+    private UUID postId;
+
     @NotBlank
     @Size(max = 200)
     private String title;
@@ -34,5 +39,7 @@ public class PostUpdateRequest {
 
     @NotNull
     @Size(max = 50)
-    private Set<@NotNull UUID> tagIds;
+    private Set<@NotNull UUID> tagIds = new HashSet<>();
+
+    private PostStatus postStatus;
 }

@@ -1,6 +1,8 @@
 package in.SpringBoot.BlogManagementSystem.Service.impl;
 
 import in.SpringBoot.BlogManagementSystem.DTO.CreatePostRequest2;
+import in.SpringBoot.BlogManagementSystem.DTO.UpdatePostRequest;
+import in.SpringBoot.BlogManagementSystem.DTO.post.PostUpdateRequest;
 import in.SpringBoot.BlogManagementSystem.Entity.*;
 import in.SpringBoot.BlogManagementSystem.Repository.PostRepository;
 import in.SpringBoot.BlogManagementSystem.Service.CategoryService;
@@ -10,6 +12,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -64,6 +67,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    @Transactional
     public Post createPost(User user, CreatePostRequest2 createPostRequest2) {
         // TODO: Implement post creation logic
         Post newPost = new Post();
@@ -78,13 +82,40 @@ public class PostServiceImpl implements PostService {
 
         Set<UUID> tagsId = createPostRequest2.getTagIds();
 
-        });
+        Set<UUID> tagIds = createPostRequest2.getTagIds();
+        List<Tag> tags = tagService.getTagsByIds(tagIds);
+        newPost.setTags(new HashSet<>(tags));
+
         return postRepository.save(newPost);
     }
 
+    @Override
+    @Transactional
+    public Post updatePost(UUID id, UpdatePostRequest updatePostRequest) {
+        // TODO: Implement post update logic
+        postRepository.findById(id).ifPresent(post -> {
+            post.setTitle(updatePostRequest.getTitle());
+            post.setContent(updatePostRequest.getContent());
+            post.setStatus(updatePostRequest.getStatus());
+            post.setReadingTime(calculateReadingTime(updatePostRequest.getContent()));
+
+            Category category = categoryService.getCategoryById(updatePostRequest.getCategoryId());
+            post.setCategory(category);
+
+            Set<UUID> tagIds = updatePostRequest.getTagIds();
+            List<Tag> tags = tagService.getTagsByIds(tagIds);
+            post.setTags(new HashSet<>(tags));
+
+            postRepository.save(post);
+        });
+
+        return postRepository.save(postRepository.findById(id).orElseThrow(() -> new RuntimeException("Post not found")));
+    }
+
+
     private Integer calculateReadingTime(String content) {
         if (content == null || content.isEmpty()) {
-            return null;
+            return 0;
         }
 
         int wordCount = content.trim().split("\\s+").length;

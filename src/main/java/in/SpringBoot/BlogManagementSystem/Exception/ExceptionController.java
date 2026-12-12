@@ -7,9 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestController
 @ControllerAdvice
+@RestControllerAdvice
 @Slf4j
 public class ExceptionController {
     @ExceptionHandler(Exception.class)
@@ -41,7 +43,7 @@ public class ExceptionController {
                 .build();
         return  new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
-    @ExceptionHandler(IllegalStateException.class)
+    @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ApiExceptionHandler> handleEntityNotFoundException(EntityNotFoundException ex){
 
         ApiExceptionHandler error =  ApiExceptionHandler.builder()
